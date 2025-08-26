@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뮤직뱅크 | 재미니로 가사 생성</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">🎵</div>
+        <h1 class="brand__title">뮤직뱅크</h1>
+      </div>
+      <p class="brand__subtitle">재미니로 노래 가사를 만들고 SUNO로 바로 쓰세요</p>
+    </header>
+
+    <section class="panel panel--key">
+      <h2 class="panel__title">재미니 API 키</h2>
+      <div class="key-row">
+        <input id="apiKeyInput" class="input" type="password" placeholder="API 키를 입력하세요" autocomplete="off" />
+        <button id="saveKeyBtn" class="btn btn--primary">저장</button>
+      </div>
+      <p class="help">저장 시 로컬스토리지에 보관되어 다음 방문 때 자동 입력됩니다.</p>
+    </section>
+
+    <section class="panel panel--prompt">
+      <h2 class="panel__title">가사 주제 / 내용</h2>
+      <textarea id="promptInput" class="textarea" rows="6" placeholder="예) 여름밤 바닷가에서 느끼는 설렘과 자유, 신나는 팝펑크 느낌으로"></textarea>
+      <div class="row">
+        <button id="generateBtn" class="btn btn--accent">가사 생성</button>
+        <span id="statusText" class="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel panel--result">
+      <h2 class="panel__title">SUNO 양식 결과</h2>
+
+      <div class="result__block">
+        <div class="result__header">
+          <h3>노래 스타일 추천</h3>
+          <button id="copyStyleBtn" class="btn btn--ghost">스타일 복사</button>
+        </div>
+        <pre id="styleOutput" class="codeblock" tabindex="0"></pre>
+      </div>
+
+      <div class="result__block">
+        <div class="result__header">
+          <h3>가사 (SUNO 입력용)</h3>
+          <div class="result__actions">
+            <button id="copyLyricsBtn" class="btn btn--ghost">가사 복사</button>
+            <button id="copyAllBtn" class="btn btn--ghost">가사+스타일 모두 복사</button>
+          </div>
+        </div>
+        <pre id="lyricsOutput" class="codeblock" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <footer class="app__footer">
+      <span>© 2025 뮤직뱅크</span>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
+
+
